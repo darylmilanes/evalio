@@ -8,3 +8,6 @@ Question Bank: six question types, search and filters, editing, duplication, CSV
 
 ## v1.2
 Examination builder with manual and random filtered selection, sections, ordering, preview, duplication and saved question snapshots. Maximum 200 questions and 700 KB serialized content. Uses examinations under the private UID workspace. Repository rules now mirror the previously supplied frozen baseline; no console change if already published. Printing and randomized exam versions are deferred to v1.3. Live tests pending.
+
+## v1.3
+Generate/print saved examinations, sets A–D, within-section question shuffle, eligible choice shuffle, matching numbered answer keys, school/teacher/date headers, A4/Letter/Legal print styles. Saved sets use examVersions under the existing frozen rules. Print/PDF depends on browser and OS. Sets can coincidentally have identical order; saved sets remain independent of later exam edits. No live device testing.
