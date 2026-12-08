@@ -2,3 +2,6 @@
 Static GitHub Pages PWA for teachers. Firebase email/password authentication, display name, private subject/class records, and installable shell. Quiz and rubric modules are intentionally deferred. No paid API or Cloud Storage required.
 
 Publish from main / root in GitHub Pages. Compare the included Firestore rules with the rules already published in Firebase; the app uses evalio_users/{uid}/subjects and classes. Deploy matching rules in the Firebase console before testing. Rules in this repository are not automatically deployed. Test sign-up, login, reset, record creation/deletion, and isolation between two accounts using sample data. Offline shell only: Firebase sign-in and records require connectivity; CDN modules are not cached by the service worker. Do not enter real student data until security and school privacy requirements are verified.
+
+## v1.1
+Question Bank: six question types, search and filters, editing, duplication, CSV template/import/export. Import adds new records (max 400), never overwrites. Deploy updated firestore.rules before using the bank. Subject labels are free text. CSV exports contain private exam content; open as text when importing into spreadsheets to avoid formula interpretation. No live Firebase or device tests performed.
