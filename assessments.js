@@ -1,10 +1,11 @@
+import {dateControl} from './ui.js?v=1.6.7';
 import {createFab} from './fab.js?v=1.6.6';
 import {swipeRow,confirmDelete} from './swipe.js?v=1.6.4';
 import {collection,getDocs,addDoc,updateDoc,doc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b};
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-function field(root,label,value='',options=null,kind='text'){const l=el('label',label),e=el(options?'select':kind==='textarea'?'textarea':'input');if(options){for(const [id,name] of options){const o=el('option',name);o.value=id;e.append(o)}}else if(kind!=='textarea')e.type=kind;e.value=value;l.append(e);root.append(l);return e}
+function field(root,label,value='',options=null,kind='text'){const l=el('label',label),e=el(options?'select':kind==='textarea'?'textarea':'input');if(options){for(const [id,name] of options){const o=el('option',name);o.value=id;e.append(o)}}else if(kind==='date')dateControl(e);else if(kind!=='textarea')e.type=kind;e.value=value;l.append(e);root.append(l);return e}
 const opts=(rows,label='Select')=>[['',label],...rows.map(r=>[r.id,r.name||r.title])];
 function modal(title){const d=el('dialog',undefined,'bank-dialog');d.append(el('h2',title));d.onclose=()=>d.remove();document.body.append(d);return d}
 function ask(title,fn){const d=modal(title);d.append(btn('Cancel',()=>d.close()),btn('Confirm',()=>{d.close();fn()}));d.showModal()}

@@ -38,3 +38,6 @@ Dashboard-only dynamic viewport layout with independently scrolling subject/clas
 
 ## v1.6.6
 Permanent equal-height viewport-bounded dashboard panels, padded and softly masked internal scroll edges. Shared FAB for top-level creation in Question Bank, Examinations, Rubrics, Students/Groups and Assessments; exam section and rubric level/criterion creation also use FAB. Contextual add-questions and modal submission controls remain inline. No data changes. Device testing pending.
+
+## v1.6.7
+Question Bank FAB includes CSV actions; all records initially visible with live filters; repeat entry preserves classifications and clears question content. In-app confirmation, date calendar, validation and status toast; modal scroll containment and welcome checkbox styling. Native select menus, keyboard, file picker, downloads and printing remain browser-managed. Device tests pending.

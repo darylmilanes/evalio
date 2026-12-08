@@ -1,8 +1,9 @@
+import {dateControl} from './ui.js?v=1.6.7';
 import {collection,getDocsFromServer,doc,runTransaction,Timestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const kinds=['subjects','topics','classes','students','groups','questions','examinations','examVersions','rubrics','assessments','results','reports','templates','settings','preferences'];
 const el=(t,s,c)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;if(c)e.className=c;return e};
 const btn=(s,f)=>{const b=el('button',s);b.type='button';b.onclick=f;return b};
-function field(root,label,options,kind='text'){const l=el('label',label),e=el(options?'select':'input');if(options)for(const [v,n] of options){const o=el('option',n);o.value=v;e.append(o)}else e.type=kind;l.append(e);root.append(l);return e}
+function field(root,label,options,kind='text'){const l=el('label',label),e=el(options?'select':'input');if(options)for(const [v,n] of options){const o=el('option',n);o.value=v;e.append(o)}else if(kind==='date')dateControl(e);else e.type=kind;l.append(e);root.append(l);return e}
 const col=(ctx,k)=>collection(ctx.db,'evalio_users',ctx.uid,k);
 const read=async(ctx,k)=>(await getDocsFromServer(col(ctx,k))).docs.map(d=>({id:d.id,data:d.data()}));
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
