@@ -53,3 +53,6 @@ Adaptive dashboard, structured answer entry, compact examination rows. Existing 
 
 ## v1.7.1
 Compact examination question actions, rubric level rows and collapsible criterion panels; sticky save/preview controls and accessible icon actions. No schema or rule changes. Browser/device verification pending.
+
+## v1.7.2
+Restore labeled section actions, SVG preview icon, non-floating editor footer, and measured paper-size previews shared with print output. Oversized items fall back to browser pagination. Device print verification pending.

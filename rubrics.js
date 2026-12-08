@@ -4,7 +4,7 @@ import {swipeRow,confirmDelete} from './swipe.js?v=1.6.4';
 import {collection,getDocs,addDoc,updateDoc,deleteDoc,doc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b};
-const iconBtn=(symbol,label,fn)=>{const b=btn(symbol,fn);b.className='editor-icon';b.setAttribute('aria-label',label);b.title=label;return b};
+const iconBtn=(symbol,label,fn)=>{const b=btn(symbol,fn);b.className='editor-icon';b.setAttribute('aria-label',label);b.title=label;if(symbol==='◉'){b.textContent='';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','20');svg.setAttribute('height','20');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z');const circle=document.createElementNS(svg.namespaceURI,'circle');circle.setAttribute('cx','12');circle.setAttribute('cy','12');circle.setAttribute('r','3');svg.append(path,circle);b.append(svg)}return b};
 const types=['Analytic','Holistic','Checklist'];
 const defaults=()=>[{name:'Beginning',score:1},{name:'Developing',score:2},{name:'Proficient',score:3},{name:'Advanced',score:4}];
 const criterion=(name='Criterion',weight=100)=>({name,weight,descriptions:['','','','']});
