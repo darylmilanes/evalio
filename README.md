@@ -23,3 +23,6 @@ Analytics: active rubric assessment percentages, equal-record averages, class an
 
 ## v1.6.1
 Demo Workspace menu for sample@gmail.com only (client UI restriction; Firestore owner isolation unchanged). 773 fictional records; deterministic IDs, transactional missing-only load and marker-checked reset. Edited original demo records are removed by reset; manually created copies are not. Profile name is not modified. Keep app online; retry interrupted operations. Dataset counts, references and scores checked; live Firebase tests pending.
+
+## v1.6.2
+Compact UI pass: Subjects and Classes accessible from Dashboard, removed from sidebar; icon-only Delete actions with accessible labels; uniform 46px single-line controls including iOS date inputs; reduced spacing with 44px touch targets. No database changes. Device verification pending.

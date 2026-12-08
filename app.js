@@ -14,12 +14,16 @@ $('login').onsubmit=e=>{e.preventDefault();run(()=>signInWithEmailAndPassword(au
 $('signup').onclick=()=>{if($('login').reportValidity())run(()=>createUserWithEmailAndPassword(auth,$('email').value.trim(),$('password').value))};
 $('reset').onclick=()=>{if($('email').reportValidity())run(async()=>{await sendPasswordResetEmail(auth,$('email').value.trim());status('If the account exists, a reset email will be sent.')})};
 $('logout').onclick=()=>run(async()=>{$('nav').close();await signOut(auth)});
-const pages=['Dashboard','Subjects','Classes','Question Bank','Examinations','Rubrics','Students','Assessments','Analytics','Backup','Profile','Demo Workspace'];
+const pages=['Dashboard','Question Bank','Examinations','Rubrics','Students','Assessments','Analytics','Backup','Profile','Demo Workspace'];
 for(const name of pages){const b=document.createElement('button');b.textContent=name;if(name==='Demo Workspace'){b.id='demo-link';b.hidden=true}b.onclick=()=>{if(!user)return;page=name;$('nav').close();run(render)};$('links').append(b)}
+const trashSvg='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>';
+function compactDeletes(){for(const b of document.querySelectorAll('button:not(.delete-icon)')){const label=b.textContent.trim();if(/^Delete(?: (?:this )?(?:question|examination|exam|rubric|record|set|saved set))?$/i.test(label)){b.classList.add('delete-icon');b.setAttribute('aria-label',label);b.title=label;b.innerHTML=trashSvg}}}
+new MutationObserver(compactDeletes).observe(document.body,{childList:true,subtree:true});
 function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
 async function render(){const token=++generation;const v=$('view');v.replaceChildren();if(!user)return;$('greeting').textContent='Hello, '+(user.displayName||'Teacher');v.append(element('h2',page));
 if(page==='Demo Workspace'){if(user.email?.toLowerCase()!=='sample@gmail.com')return;const uid=user.uid;await renderDemo({root:v,db,uid,active:()=>token===generation&&auth.currentUser?.uid===uid,run,status});return}
-if(page==='Dashboard'){v.append(element('p','Manage your subjects, classes and question bank. Build examinations from your question bank. Create reusable scoring rubrics and assess students.'));return}
+if(page==='Dashboard'){const grid=element('div','');grid.className='dashboard-links';for(const name of ['Subjects','Classes']){const b=element('button',name);b.type='button';b.onclick=()=>{page=name;run(render)};grid.append(b)}v.append(grid,element('p','Manage your teaching workspace.'));return}
+if(page==='Subjects'||page==='Classes'){const back=element('button','‹ Dashboard');back.className='back-link';back.type='button';back.onclick=()=>{page='Dashboard';run(render)};v.prepend(back)}
 if(page==='Question Bank'){await renderBank({root:v,db,uid:user.uid,active:()=>token===generation,run,status});return}
 if(page==='Examinations'){await renderExams({root:v,db,uid:user.uid,active:()=>token===generation,run,status});return}
 if(page==='Rubrics'){await renderRubrics({root:v,db,uid:user.uid,active:()=>token===generation,run,status});return}
