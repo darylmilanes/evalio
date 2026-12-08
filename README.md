@@ -20,3 +20,6 @@ Student and group directories with class assignment and archive/restore; individ
 
 ## v1.6
 Analytics: active rubric assessment percentages, equal-record averages, class and recipient summaries, distribution, date/activity/type/class filters, CSV. Backup: online JSON export of allowlisted workspace collections, same-UID missing-only transactional restore, timestamps preserved. No auth credentials/profile export; no overwrite/delete; not an atomic workspace snapshot; restore limits 20 MB/5,000 records and can resume after interruption. Keep backups private. Rules unchanged. Live tests pending.
+
+## v1.6.1
+Demo Workspace menu for sample@gmail.com only (client UI restriction; Firestore owner isolation unchanged). 773 fictional records; deterministic IDs, transactional missing-only load and marker-checked reset. Edited original demo records are removed by reset; manually created copies are not. Profile name is not modified. Keep app online; retry interrupted operations. Dataset counts, references and scores checked; live Firebase tests pending.
