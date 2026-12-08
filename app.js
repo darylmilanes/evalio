@@ -3,12 +3,12 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyAeIA_W4_NgWl6OdB06R33F97acGaRzerA",authDomain:"evalio-9f417.firebaseapp.com",projectId:"evalio-9f417",storageBucket:"evalio-9f417.firebasestorage.app",messagingSenderId:"520477992612",appId:"1:520477992612:web:ba7903a9956ac365fda831"});
-import {renderBank} from './questions.js?v=1.6.4';
-import {renderExams} from './examinations.js?v=1.6.4';
-import {renderRubrics} from './rubrics.js?v=1.6.4';
-import {renderStudents,renderAssessments} from './assessments.js?v=1.6.4';
+import {renderBank} from './questions.js?v=1.6.6';
+import {renderExams} from './examinations.js?v=1.6.6';
+import {renderRubrics} from './rubrics.js?v=1.6.6';
+import {renderStudents,renderAssessments} from './assessments.js?v=1.6.6';
 import {renderAnalytics,renderBackup} from './reports.js?v=1.6';
-import {renderDemo} from './demo.js?v=1.6.4';
+import {renderDemo} from './demo.js?v=1.6.6';
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let user=null,page='Dashboard',generation=0;
 const status=s=>$('status').textContent=s;const run=async fn=>{try{status('');await fn()}catch(e){status(e.code==='permission-denied'?'Database access denied. Check Firestore rules.':e.message)}};
 $('login').onsubmit=e=>{e.preventDefault();run(()=>signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value))};
@@ -25,7 +25,7 @@ const dashboardOpen={Subjects:true,Classes:true};
 function syncNav(){for(const b of $('links').querySelectorAll('button[data-page]')){if(user&&b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
 function actionButton(label,fn){const b=element('button',label);b.type='button';b.onclick=fn;return b}
 function dashboardDialog(title){const d=element('dialog','');d.className='bank-dialog dashboard-dialog';const heading=element('h2',title);heading.tabIndex=-1;heading.setAttribute('autofocus','');d.append(heading);d.onclose=()=>d.remove();document.body.append(d);return d}
-async function dashboard(root,token,uid){const active=()=>token===generation&&auth.currentUser?.uid===uid;const kinds=['Subjects','Classes'];const panels={};for(const name of kinds){const details=element('div','');details.className='dashboard-section';details.dataset.open=String(dashboardOpen[name]);const summary=actionButton('',()=>{const open=details.dataset.open!=='true';dashboardOpen[name]=open;details.dataset.open=String(open);summary.setAttribute('aria-expanded',String(open));list.inert=!open;list.setAttribute('aria-hidden',String(!open))});summary.className='dashboard-summary';summary.setAttribute('aria-expanded',String(dashboardOpen[name]));const count=element('span','');count.className='dashboard-count';summary.append(element('strong',name),count);const list=element('div','Loading…');list.className='dashboard-list';list.id='dashboard-list-'+name.toLowerCase();summary.setAttribute('aria-controls',list.id);list.inert=!dashboardOpen[name];list.setAttribute('aria-hidden',String(!dashboardOpen[name]));const inner=element('div','');inner.className='dashboard-list-frame';inner.append(list);details.append(summary,inner);root.append(details);panels[name]={details,count,list}}
+async function dashboard(root,token,uid){const active=()=>token===generation&&auth.currentUser?.uid===uid;const kinds=['Subjects','Classes'];const panels={};for(const name of kinds){const details=element('div','');details.className='dashboard-section';details.dataset.open='true';const summary=element('div','');summary.className='dashboard-summary';const count=element('span','');count.className='dashboard-count';summary.append(element('strong',name),count);const list=element('div','Loading…');list.className='dashboard-list';list.id='dashboard-list-'+name.toLowerCase();const inner=element('div','');inner.className='dashboard-list-frame';inner.append(list);details.append(summary,inner);root.append(details);panels[name]={details,count,list}}
 const fab=element('div','');fab.className='dashboard-fab';const options=element('div','');options.className='fab-options';options.inert=true;options.setAttribute('aria-hidden','true');const toggle=actionButton('',()=>setExpanded(toggle.getAttribute('aria-expanded')!=='true'));toggle.className='fab-toggle';toggle.setAttribute('aria-label','Add subject or class');toggle.setAttribute('aria-expanded','false');const plus=element('span','+');plus.setAttribute('aria-hidden','true');toggle.append(plus);
 function setExpanded(open){options.inert=!open;options.setAttribute('aria-hidden',String(!open));fab.classList.toggle('expanded',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close add options':'Add subject or class')}
 for(const name of kinds){const b=actionButton(name==='Subjects'?'Add Subject':'Add Class',()=>{setExpanded(false);openAdd(name)});options.append(b)}fab.append(options,toggle);root.append(fab);

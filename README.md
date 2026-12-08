@@ -35,3 +35,6 @@ Sidebar heading receives initial focus; smaller typography, swipe-left saved rec
 
 ## v1.6.5
 Dashboard-only dynamic viewport layout with independently scrolling subject/class lists, adaptive flex allocation, animated section collapse/expand and reversible FAB transitions. Reduced-motion preference respected. Other pages retain normal scrolling. Very short viewports may constrain list space; device testing pending. No data changes.
+
+## v1.6.6
+Permanent equal-height viewport-bounded dashboard panels, padded and softly masked internal scroll edges. Shared FAB for top-level creation in Question Bank, Examinations, Rubrics, Students/Groups and Assessments; exam section and rubric level/criterion creation also use FAB. Contextual add-questions and modal submission controls remain inline. No data changes. Device testing pending.
