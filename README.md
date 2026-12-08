@@ -17,3 +17,6 @@ Rubric builder: analytic, holistic and checklist templates, editable performance
 
 ## v1.5
 Student and group directories with class assignment and archive/restore; individual/group rubric assessments, one-tap ratings, weighted points and percentage, feedback, saved rubric and group snapshots, filtered history and CSV export. Group assessments are one shared record, not individual grades. Existing frozen rules cover students, groups and assessments. Live device/Firebase tests pending.
+
+## v1.6
+Analytics: active rubric assessment percentages, equal-record averages, class and recipient summaries, distribution, date/activity/type/class filters, CSV. Backup: online JSON export of allowlisted workspace collections, same-UID missing-only transactional restore, timestamps preserved. No auth credentials/profile export; no overwrite/delete; not an atomic workspace snapshot; restore limits 20 MB/5,000 records and can resume after interruption. Keep backups private. Rules unchanged. Live tests pending.

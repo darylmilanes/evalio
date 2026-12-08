@@ -4,3 +4,5 @@
 .rubric-paper h3{text-align:left}.rubric-paper p{overflow-wrap:anywhere}#view form [role=alert]{color:#b42335}#view form .exam-section input:not([type=checkbox]){border-radius:999px;min-height:46px}
 
 .rating-button{display:block;width:100%;margin:5px 0;background:#e7edf4;color:#17365d;text-align:left}.rating-button[aria-pressed=true]{background:#17365d;color:white}.bank-dialog .exam-section{padding:12px}.bank-dialog .exam-section p{font-size:14px;overflow-wrap:anywhere}.bank-dialog [role=alert]{color:#b42335}
+
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.report-tile{border:1px solid #d8e0ea;border-radius:28px;padding:14px;margin:6px 0;overflow-wrap:anywhere}.report-tile strong,.report-tile small{display:block}.report-grid strong{font-size:22px}.report-bar{display:grid;grid-template-columns:75px 1fr 32px;gap:8px;align-items:center;margin:10px 0;font-size:13px}.report-track{height:10px;border-radius:999px;background:#d8e0ea;overflow:hidden}.report-track div{height:100%;background:#17365d;border-radius:999px}
