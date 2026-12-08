@@ -44,3 +44,6 @@ Question Bank FAB includes CSV actions; all records initially visible with live 
 
 ## v1.6.8
 Dashboard FAB bulk deletion, local classification suggestions, normalized duplicate-choice validation, inline question errors, incremental question saves, debounced filtering and reduced mutation observer work. Slow shared operations show a working indicator. No schema/rules changes. Clear All affects only loaded subject/class entries; batches over 400 are not globally atomic. Device performance testing pending.
+
+## v1.6.9
+Subject-scoped topic and subject/topic-scoped competency suggestions; two-column dashboard lists; reset dashboard FAB submenu on reopening; explicit new/edit focus for question, dashboard and student/group/assessment dialogs. Keyboard display depends on browser gesture policies.
