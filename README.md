@@ -14,3 +14,6 @@ Generate/print saved examinations, sets A–D, within-section question shuffle, 
 
 ## v1.4
 Rubric builder: analytic, holistic and checklist templates, editable performance levels and criterion descriptors, configurable maximum points and weights, sample oral presentation/essay/group reporting rubrics, search, duplication, deletion and A4 print preview. Stored under rubrics in existing UID workspace; no rules changes. Analytic scores normalize level score by highest level; checklist uses binary weighted criteria. Actual student scoring is deferred to v1.5. Live tests pending.
+
+## v1.5
+Student and group directories with class assignment and archive/restore; individual/group rubric assessments, one-tap ratings, weighted points and percentage, feedback, saved rubric and group snapshots, filtered history and CSV export. Group assessments are one shared record, not individual grades. Existing frozen rules cover students, groups and assessments. Live device/Firebase tests pending.
