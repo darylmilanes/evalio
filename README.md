@@ -5,3 +5,6 @@ Publish from main / root in GitHub Pages. Compare the included Firestore rules w
 
 ## v1.1
 Question Bank: six question types, search and filters, editing, duplication, CSV template/import/export. Import adds new records (max 400), never overwrites. Deploy updated firestore.rules before using the bank. Subject labels are free text. CSV exports contain private exam content; open as text when importing into spreadsheets to avoid formula interpretation. No live Firebase or device tests performed.
+
+## v1.2
+Examination builder with manual and random filtered selection, sections, ordering, preview, duplication and saved question snapshots. Maximum 200 questions and 700 KB serialized content. Uses examinations under the private UID workspace. Repository rules now mirror the previously supplied frozen baseline; no console change if already published. Printing and randomized exam versions are deferred to v1.3. Live tests pending.
