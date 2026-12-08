@@ -1,0 +1,24 @@
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const app=initializeApp({apiKey:"AIzaSyAeIA_W4_NgWl6OdB06R33F97acGaRzerA",authDomain:"evalio-9f417.firebaseapp.com",projectId:"evalio-9f417",storageBucket:"evalio-9f417.firebasestorage.app",messagingSenderId:"520477992612",appId:"1:520477992612:web:ba7903a9956ac365fda831"});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let user=null,page='Dashboard',generation=0;
+const status=s=>$('status').textContent=s;const run=async fn=>{try{status('');await fn()}catch(e){status(e.code==='permission-denied'?'Database access denied. Check Firestore rules.':e.message)}};
+$('login').onsubmit=e=>{e.preventDefault();run(()=>signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value))};
+$('signup').onclick=()=>{if($('login').reportValidity())run(()=>createUserWithEmailAndPassword(auth,$('email').value.trim(),$('password').value))};
+$('reset').onclick=()=>{if($('email').reportValidity())run(async()=>{await sendPasswordResetEmail(auth,$('email').value.trim());status('If the account exists, a reset email will be sent.')})};
+$('logout').onclick=()=>run(async()=>{$('nav').close();await signOut(auth)});
+const pages=['Dashboard','Subjects','Classes','Quizzes','Rubrics','Profile'];
+for(const name of pages){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(!user)return;page=name;$('nav').close();run(render)};$('links').append(b)}
+function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+async function render(){const token=++generation;const v=$('view');v.replaceChildren();if(!user)return;$('greeting').textContent='Hello, '+(user.displayName||'Teacher');v.append(element('h2',page));
+if(page==='Dashboard'){v.append(element('p','Manage your subjects and classes. Quiz and rubric creation will be available in upcoming releases.'));return}
+if(page==='Quizzes'||page==='Rubrics'){v.append(element('p','Coming in a future version.'));return}
+const form=document.createElement('form'),label=element('label',page==='Profile'?'Your name':page==='Subjects'?'Subject name':'Class name'),input=document.createElement('input');input.required=true;input.maxLength=100;label.append(input);form.append(label,element('button','Save'));v.append(form);
+if(page==='Profile'){input.value=user.displayName||'';form.onsubmit=e=>{e.preventDefault();run(async()=>{if(!input.value.trim())return;await updateProfile(user,{displayName:input.value.trim()});await render();status('Profile saved.')})};return}
+const col=collection(db,'evalio_users',user.uid,page.toLowerCase());form.onsubmit=e=>{e.preventDefault();run(async()=>{const name=input.value.trim();if(!name)return;const b=form.querySelector('button');b.disabled=true;try{await addDoc(col,{name});await render();status('Saved.')}finally{b.disabled=false}})};
+const snap=await getDocs(col);if(token!==generation)return;const docs=snap.docs.sort((a,b)=>a.data().name.localeCompare(b.data().name));if(!docs.length)v.append(element('p','No records yet.'));for(const item of docs){const row=document.createElement('div');row.className='item';row.append(element('span',item.data().name));const del=element('button','Delete');del.type='button';del.onclick=()=>{if(confirm('Delete this record?'))run(async()=>{await deleteDoc(doc(col,item.id));await render()})};row.append(del);v.append(row)}}
+onAuthStateChanged(auth,u=>{user=u;generation++;page='Dashboard';$('auth').hidden=!!u;$('workspace').hidden=!u;$('logout').hidden=!u;$('links').hidden=!u;$('password').value='';$('view').replaceChildren();if(u)run(render)});
+$('menu').onclick=()=>$('nav').showModal();$('close').onclick=()=>$('nav').close();$('nav').onclick=e=>{if(e.target===$('nav')){const r=$('nav').getBoundingClientRect();if(e.clientX>r.right||e.clientX<r.left)$('nav').close()}};
+$('install').onclick=()=>{$('nav').close();$('welcome').showModal()};$('dismiss').onclick=()=>{if($('skip').checked)localStorage.setItem('evalio-welcome','1');$('welcome').close()};if(!localStorage.getItem('evalio-welcome'))$('welcome').showModal();
+$('refresh').onclick=()=>run(async()=>{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update();location.reload()});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>status('Offline shell unavailable.'));
