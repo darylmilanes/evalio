@@ -26,3 +26,6 @@ Demo Workspace menu for sample@gmail.com only (client UI restriction; Firestore 
 
 ## v1.6.2
 Compact UI pass: Subjects and Classes accessible from Dashboard, removed from sidebar; icon-only Delete actions with accessible labels; uniform 46px single-line controls including iOS date inputs; reduced spacing with 44px touch targets. No database changes. Device verification pending.
+
+## v1.6.3
+Subtle inset focus indicators, actual active sidebar page, dashboard collapsible subject/class lists (initially expanded), shared rotating FAB and separate add dialogs, custom directory deletion confirmation. No schema/rules changes. Device tests pending.
