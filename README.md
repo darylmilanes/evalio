@@ -47,3 +47,6 @@ Dashboard FAB bulk deletion, local classification suggestions, normalized duplic
 
 ## v1.6.9
 Subject-scoped topic and subject/topic-scoped competency suggestions; two-column dashboard lists; reset dashboard FAB submenu on reopening; explicit new/edit focus for question, dashboard and student/group/assessment dialogs. Keyboard display depends on browser gesture policies.
+
+## v1.7.0
+Adaptive dashboard, structured answer entry, compact examination rows. Existing matching records retain their legacy editor when not safely parseable. Existing storage and CSV format unchanged. Device testing pending.
