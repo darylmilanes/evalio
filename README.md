@@ -32,3 +32,6 @@ Subtle inset focus indicators, actual active sidebar page, dashboard collapsible
 
 ## v1.6.4
 Sidebar heading receives initial focus; smaller typography, swipe-left saved record actions with confirmation, keyboard Delete/Shift+F10 and context-menu alternatives. Student/group archive semantics retained. Device testing pending.
+
+## v1.6.5
+Dashboard-only dynamic viewport layout with independently scrolling subject/class lists, adaptive flex allocation, animated section collapse/expand and reversible FAB transitions. Reduced-motion preference respected. Other pages retain normal scrolling. Very short viewports may constrain list space; device testing pending. No data changes.
