@@ -1,13 +1,14 @@
+import {swipeRow,confirmDelete} from './swipe.js?v=1.6.4';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyAeIA_W4_NgWl6OdB06R33F97acGaRzerA",authDomain:"evalio-9f417.firebaseapp.com",projectId:"evalio-9f417",storageBucket:"evalio-9f417.firebasestorage.app",messagingSenderId:"520477992612",appId:"1:520477992612:web:ba7903a9956ac365fda831"});
-import {renderBank} from './questions.js?v=1.1';
-import {renderExams} from './examinations.js?v=1.3';
-import {renderRubrics} from './rubrics.js?v=1.4';
-import {renderStudents,renderAssessments} from './assessments.js?v=1.5';
+import {renderBank} from './questions.js?v=1.6.4';
+import {renderExams} from './examinations.js?v=1.6.4';
+import {renderRubrics} from './rubrics.js?v=1.6.4';
+import {renderStudents,renderAssessments} from './assessments.js?v=1.6.4';
 import {renderAnalytics,renderBackup} from './reports.js?v=1.6';
-import {renderDemo} from './demo.js?v=1.6.1';
+import {renderDemo} from './demo.js?v=1.6.4';
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let user=null,page='Dashboard',generation=0;
 const status=s=>$('status').textContent=s;const run=async fn=>{try{status('');await fn()}catch(e){status(e.code==='permission-denied'?'Database access denied. Check Firestore rules.':e.message)}};
 $('login').onsubmit=e=>{e.preventDefault();run(()=>signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value))};
@@ -31,7 +32,7 @@ for(const name of kinds){const b=actionButton(name==='Subjects'?'Add Subject':'A
 fab.addEventListener('keydown',e=>{if(e.key==='Escape'){setExpanded(false);toggle.focus()}});
 function openAdd(name){if(!active())return;const singular=name==='Subjects'?'Subject':'Class';const d=dashboardDialog('Add '+singular),form=element('form',''),label=element('label',singular+' name'),input=element('input','');input.required=true;input.maxLength=100;label.append(input);const save=element('button','Save');save.type='submit';const msg=element('p','');msg.setAttribute('role','alert');form.append(label,msg,save,actionButton('Cancel',()=>d.close()));d.append(form);form.onsubmit=async e=>{e.preventDefault();if(!active()||!input.value.trim())return;save.disabled=true;try{await addDoc(collection(db,'evalio_users',uid,name.toLowerCase()),{name:input.value.trim()});d.close();if(active()){dashboardOpen[name]=true;await render();status('Saved.')}}catch(e){msg.textContent=e.message}finally{save.disabled=false}};d.showModal()}
 function remove(name,item){const d=dashboardDialog('Delete '+(name==='Subjects'?'subject':'class')+'?');d.append(element('p',item.data().name+' will be removed. Existing related records will not be deleted.'));const yes=actionButton('Confirm deletion',()=>run(async()=>{if(!active())return;yes.disabled=true;try{await deleteDoc(doc(db,'evalio_users',uid,name.toLowerCase(),item.id));d.close();if(active())await render()}finally{yes.disabled=false}}));d.append(yes,actionButton('Cancel',()=>d.close()));d.showModal()}
-await Promise.all(kinds.map(async name=>{const snap=await getDocs(collection(db,'evalio_users',uid,name.toLowerCase()));if(!active())return;const {list,count}=panels[name];const docs=snap.docs.sort((a,b)=>a.data().name.localeCompare(b.data().name));count.textContent=String(docs.length);list.replaceChildren();if(!docs.length)list.append(element('p','No records yet.'));for(const item of docs){const row=element('div','');row.className='item';const del=actionButton('',()=>remove(name,item));del.className='delete-icon';del.setAttribute('aria-label','Delete '+item.data().name);del.title='Delete '+item.data().name;del.innerHTML=trashSvg;row.append(element('span',item.data().name),del);list.append(row)}}))}
+await Promise.all(kinds.map(async name=>{const snap=await getDocs(collection(db,'evalio_users',uid,name.toLowerCase()));if(!active())return;const {list,count}=panels[name];const docs=snap.docs.sort((a,b)=>a.data().name.localeCompare(b.data().name));count.textContent=String(docs.length);list.replaceChildren();if(!docs.length)list.append(element('p','No records yet.'));for(const item of docs){const row=element('div','');row.className='item';const del=actionButton('',()=>remove(name,item));del.className='delete-icon';del.setAttribute('aria-label','Delete '+item.data().name);del.title='Delete '+item.data().name;del.innerHTML=trashSvg;row.append(element('span',item.data().name));row.tabIndex=0;list.append(swipeRow(row,()=>remove(name,item)))}}))}
 
 async function render(){const token=++generation;const v=$('view');v.replaceChildren();if(!user)return;syncNav();$('greeting').textContent='Hello, '+(user.displayName||'Teacher');v.append(element('h2',page));
 if(page==='Demo Workspace'){if(user.email?.toLowerCase()!=='sample@gmail.com')return;const uid=user.uid;await renderDemo({root:v,db,uid,active:()=>token===generation&&auth.currentUser?.uid===uid,run,status});return}
@@ -45,6 +46,6 @@ const form=document.createElement('form'),label=element('label','Your name'),inp
 if(page==='Profile'){input.value=user.displayName||'';form.onsubmit=e=>{e.preventDefault();run(async()=>{if(!input.value.trim())return;await updateProfile(user,{displayName:input.value.trim()});await render();status('Profile saved.')})};return}
 }
 onAuthStateChanged(auth,u=>{document.querySelectorAll('dialog.bank-dialog,#evalio-print').forEach(d=>d.remove());user=u;dashboardOpen.Subjects=true;dashboardOpen.Classes=true;$('demo-link').hidden=u?.email?.toLowerCase()!=='sample@gmail.com';generation++;page='Dashboard';$('auth').hidden=!!u;$('workspace').hidden=!u;$('logout').hidden=!u;$('links').hidden=!u;$('password').value='';$('view').replaceChildren();if(u)run(render)});
-$('menu').onclick=()=>{syncNav();$('nav').showModal()};$('close').onclick=()=>$('nav').close();$('nav').onclick=e=>{if(e.target===$('nav')){const r=$('nav').getBoundingClientRect();if(e.clientX>r.right||e.clientX<r.left)$('nav').close()}};
+$('menu').onclick=()=>{syncNav();$('nav').showModal();$('nav').querySelector('h2').focus({preventScroll:true})};$('close').onclick=()=>$('nav').close();$('nav').onclick=e=>{if(e.target===$('nav')){const r=$('nav').getBoundingClientRect();if(e.clientX>r.right||e.clientX<r.left)$('nav').close()}};
 $('install').onclick=()=>{$('nav').close();$('welcome').showModal()};$('dismiss').onclick=()=>{if($('skip').checked)localStorage.setItem('evalio-welcome','1');$('welcome').close()};if(!localStorage.getItem('evalio-welcome'))$('welcome').showModal();
 $('refresh').onclick=()=>run(async()=>{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update();location.reload()});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>status('Offline shell unavailable.'));

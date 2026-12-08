@@ -1,6 +1,6 @@
 import {doc,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-import {makeSet} from './exam-print.js?v=1.3';
-import {calculate} from './assessments.js?v=1.5';
+import {makeSet} from './exam-print.js?v=1.6.4';
+import {calculate} from './assessments.js?v=1.6.4';
 const marker='evalio-demo-161';
 export function dataset(){
 const rows=[],id=(k,i)=>marker+'-'+k+'-'+i,add=(k,i,data)=>{const r={k,id:id(k,i),data:{...data,demoOrigin:marker}};rows.push(r);return r};

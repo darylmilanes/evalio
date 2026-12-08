@@ -29,3 +29,6 @@ Compact UI pass: Subjects and Classes accessible from Dashboard, removed from si
 
 ## v1.6.3
 Subtle inset focus indicators, actual active sidebar page, dashboard collapsible subject/class lists (initially expanded), shared rotating FAB and separate add dialogs, custom directory deletion confirmation. No schema/rules changes. Device tests pending.
+
+## v1.6.4
+Sidebar heading receives initial focus; smaller typography, swipe-left saved record actions with confirmation, keyboard Delete/Shift+F10 and context-menu alternatives. Student/group archive semantics retained. Device testing pending.
