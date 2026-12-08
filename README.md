@@ -41,3 +41,6 @@ Permanent equal-height viewport-bounded dashboard panels, padded and softly mask
 
 ## v1.6.7
 Question Bank FAB includes CSV actions; all records initially visible with live filters; repeat entry preserves classifications and clears question content. In-app confirmation, date calendar, validation and status toast; modal scroll containment and welcome checkbox styling. Native select menus, keyboard, file picker, downloads and printing remain browser-managed. Device tests pending.
+
+## v1.6.8
+Dashboard FAB bulk deletion, local classification suggestions, normalized duplicate-choice validation, inline question errors, incremental question saves, debounced filtering and reduced mutation observer work. Slow shared operations show a working indicator. No schema/rules changes. Clear All affects only loaded subject/class entries; batches over 400 are not globally atomic. Device performance testing pending.
