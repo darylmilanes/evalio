@@ -11,3 +11,6 @@ Examination builder with manual and random filtered selection, sections, orderin
 
 ## v1.3
 Generate/print saved examinations, sets A–D, within-section question shuffle, eligible choice shuffle, matching numbered answer keys, school/teacher/date headers, A4/Letter/Legal print styles. Saved sets use examVersions under the existing frozen rules. Print/PDF depends on browser and OS. Sets can coincidentally have identical order; saved sets remain independent of later exam edits. No live device testing.
+
+## v1.4
+Rubric builder: analytic, holistic and checklist templates, editable performance levels and criterion descriptors, configurable maximum points and weights, sample oral presentation/essay/group reporting rubrics, search, duplication, deletion and A4 print preview. Stored under rubrics in existing UID workspace; no rules changes. Analytic scores normalize level score by highest level; checklist uses binary weighted criteria. Actual student scoring is deferred to v1.5. Live tests pending.

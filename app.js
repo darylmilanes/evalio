@@ -4,6 +4,7 @@ import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc} from 'https://www.
 const app=initializeApp({apiKey:"AIzaSyAeIA_W4_NgWl6OdB06R33F97acGaRzerA",authDomain:"evalio-9f417.firebaseapp.com",projectId:"evalio-9f417",storageBucket:"evalio-9f417.firebasestorage.app",messagingSenderId:"520477992612",appId:"1:520477992612:web:ba7903a9956ac365fda831"});
 import {renderBank} from './questions.js?v=1.1';
 import {renderExams} from './examinations.js?v=1.3';
+import {renderRubrics} from './rubrics.js?v=1.4';
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let user=null,page='Dashboard',generation=0;
 const status=s=>$('status').textContent=s;const run=async fn=>{try{status('');await fn()}catch(e){status(e.code==='permission-denied'?'Database access denied. Check Firestore rules.':e.message)}};
 $('login').onsubmit=e=>{e.preventDefault();run(()=>signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value))};
@@ -14,10 +15,10 @@ const pages=['Dashboard','Subjects','Classes','Question Bank','Examinations','Ru
 for(const name of pages){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(!user)return;page=name;$('nav').close();run(render)};$('links').append(b)}
 function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
 async function render(){const token=++generation;const v=$('view');v.replaceChildren();if(!user)return;$('greeting').textContent='Hello, '+(user.displayName||'Teacher');v.append(element('h2',page));
-if(page==='Dashboard'){v.append(element('p','Manage your subjects, classes and question bank. Build examinations from your question bank. Rubrics are coming next.'));return}
+if(page==='Dashboard'){v.append(element('p','Manage your subjects, classes and question bank. Build examinations from your question bank. Create reusable scoring rubrics.'));return}
 if(page==='Question Bank'){await renderBank({root:v,db,uid:user.uid,active:()=>token===generation,run,status});return}
 if(page==='Examinations'){await renderExams({root:v,db,uid:user.uid,active:()=>token===generation,run,status});return}
-if(page==='Rubrics'){v.append(element('p','Coming in a future version.'));return}
+if(page==='Rubrics'){await renderRubrics({root:v,db,uid:user.uid,active:()=>token===generation,run,status});return}
 const form=document.createElement('form'),label=element('label',page==='Profile'?'Your name':page==='Subjects'?'Subject name':'Class name'),input=document.createElement('input');input.required=true;input.maxLength=100;label.append(input);form.append(label,element('button','Save'));v.append(form);
 if(page==='Profile'){input.value=user.displayName||'';form.onsubmit=e=>{e.preventDefault();run(async()=>{if(!input.value.trim())return;await updateProfile(user,{displayName:input.value.trim()});await render();status('Profile saved.')})};return}
 const col=collection(db,'evalio_users',user.uid,page.toLowerCase());form.onsubmit=e=>{e.preventDefault();run(async()=>{const name=input.value.trim();if(!name)return;const b=form.querySelector('button');b.disabled=true;try{await addDoc(col,{name});await render();status('Saved.')}finally{b.disabled=false}})};
