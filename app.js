@@ -5,9 +5,9 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmai
 import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,writeBatch} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyAeIA_W4_NgWl6OdB06R33F97acGaRzerA",authDomain:"evalio-9f417.firebaseapp.com",projectId:"evalio-9f417",storageBucket:"evalio-9f417.firebasestorage.app",messagingSenderId:"520477992612",appId:"1:520477992612:web:ba7903a9956ac365fda831"});
 import {renderBank} from './questions.js?v=1.7.0';
-import {renderExams} from './examinations.js?v=1.7.2';
+import {renderExams} from './examinations.js?v=1.7.3';
 import {renderRubrics} from './rubrics.js?v=1.7.2';
-import {renderStudents,renderAssessments} from './assessments.js?v=1.6.9';
+import {renderStudents,renderAssessments} from './assessments.js?v=1.7.3';
 import {renderAnalytics,renderBackup} from './reports.js?v=1.6.7';
 import {renderDemo} from './demo.js?v=1.6.7';
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let user=null,page='Dashboard',generation=0;

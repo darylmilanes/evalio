@@ -1,7 +1,7 @@
 import {ask} from './ui.js?v=1.6.7';
 import {createFab} from './fab.js?v=1.6.6';
 import {swipeRow,confirmDelete} from './swipe.js?v=1.6.4';
-import {openPrint} from './exam-print.js?v=1.7.2';
+import {openPrint} from './exam-print.js?v=1.7.3';
 import {collection,getDocs,doc,addDoc,updateDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const iconBtn=(symbol,label,fn)=>{const b=btn(symbol,fn);b.className='editor-icon';b.setAttribute('aria-label',label);b.title=label;if(symbol==='◉'){b.textContent='';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','20');svg.setAttribute('height','20');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z');const circle=document.createElementNS(svg.namespaceURI,'circle');circle.setAttribute('cx','12');circle.setAttribute('cy','12');circle.setAttribute('r','3');svg.append(path,circle);b.append(svg)}return b};
 const types=['Multiple choice','True or false','Identification','Enumeration','Matching type','Essay'];

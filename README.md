@@ -56,3 +56,6 @@ Compact examination question actions, rubric level rows and collapsible criterio
 
 ## v1.7.2
 Restore labeled section actions, SVG preview icon, non-floating editor footer, and measured paper-size previews shared with print output. Oversized items fall back to browser pagination. Device print verification pending.
+
+## v1.7.3
+Alphabetical multiple-choice and true/false options and answer keys; measured two-column option layout; compact rubric rating tiles and expandable descriptions. Existing scoring and records unchanged. Device testing pending.
