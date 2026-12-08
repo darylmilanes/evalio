@@ -50,3 +50,6 @@ Subject-scoped topic and subject/topic-scoped competency suggestions; two-column
 
 ## v1.7.0
 Adaptive dashboard, structured answer entry, compact examination rows. Existing matching records retain their legacy editor when not safely parseable. Existing storage and CSV format unchanged. Device testing pending.
+
+## v1.7.1
+Compact examination question actions, rubric level rows and collapsible criterion panels; sticky save/preview controls and accessible icon actions. No schema or rule changes. Browser/device verification pending.
